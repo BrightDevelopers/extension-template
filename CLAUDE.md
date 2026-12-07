@@ -19,7 +19,7 @@ This is a **BrightSign OS Extension template repository**. Extensions are squash
 
 | Type | SDK Required | Examples |
 |------|--------------|----------|
-| **Standalone** | No | Go (static), TypeScript/Node.js |
+| **Standalone** | No | Go (static), TypeScript/Node.js, Python (bundled runtime, pure-Python dependencies) |
 | **Versioned** | Yes | C/C++ (dynamic linking) |
 
 ### Directory Structure
@@ -40,6 +40,7 @@ extension-template/
     │   └── pkg-dev.sh           # Wrapper script
     ├── hello_world-ts-extension/  # TypeScript example (NO SDK)
     ├── hello_world-go-extension/  # Go example (NO SDK)
+    ├── hello_world-python-extension/  # Python, Django and SQLite example (NO SDK, bundles its own runtime)
     └── time_publisher-cpp-extension/  # C++ example (REQUIRES SDK)
 ```
 
@@ -61,6 +62,15 @@ extension-template/
 3. Update `go.mod` module name
 4. Modify `main.go` with new functionality
 5. Cross-compile: `GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build`
+
+### Creating a New Extension from Python Template
+
+1. Copy/rename `examples/hello_world-python-extension/` to `examples/{name}-extension/`
+2. Update `DAEMON_NAME` in `bsext_init` and `EXTENSION_NAME` in the `Makefile`
+3. Put your Django apps in `app/` and list them in `INSTALLED_APPS`
+4. Add pure-Python dependencies to `requirements.txt`
+5. Build and package with `make package` (run from the example directory, ideally in the dev container)
+6. Reboot the player with `reboot`, not `exit`: only a real boot mounts the extension and calls `bsext_init start`
 
 ### Creating a New Extension from C++ Template
 
