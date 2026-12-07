@@ -223,6 +223,12 @@ Use the provided packaging scripts to:
 - TypeScript and Webpack for compilation and bundling
 - Verify Node.js version on target player matches development environment
 
+### Python Extensions (No SDK)
+
+- A bundled Python runtime (the player has no system Python), added at build time
+- Pure-Python dependencies only. Native code needs the SDK and makes the extension versioned
+- Docker (the workshop dev container works) or a Linux host with `python3`, `curl`, `squashfs-tools`, `lvm2` and `zip`
+
 ## Un-Secure the Player for Development
 
 Development extensions must be tested on an un-secured player.
@@ -275,6 +281,14 @@ A Go application that broadcasts "Hello World" messages over UDP.
 - **Demonstrates**: Simple cross-compilation, minimal dependencies
 - **Documentation**: [examples/hello_world-go-extension/README.md](./examples/hello_world-go-extension/README.md)
 
+### Python Extension: hello_world_python
+
+A Python web application (Django and SQLite) serving JSON over HTTP, with the database kept on the player's persistent flash.
+
+- **SDK Required**: No (a relocatable CPython build is bundled in the extension)
+- **Demonstrates**: Bundling a runtime, a database that survives reboots, auto-start at boot, read-only extension storage
+- **Documentation**: [examples/hello_world-python-extension/README.md](./examples/hello_world-python-extension/README.md)
+
 ## Getting Started
 
 1. Choose an example based on your preferred language and SDK requirements
@@ -288,6 +302,7 @@ A Go application that broadcasts "Hello World" messages over UDP.
 | Use C/C++ with system libraries | [time_publisher-cpp-extension](./examples/time_publisher-cpp-extension/) |
 | Use TypeScript/Node.js | [hello_world-ts-extension](./examples/hello_world-ts-extension/) |
 | Use Go (simplest cross-compilation) | [hello_world-go-extension](./examples/hello_world-go-extension/) |
+| Use Python with a SQLite database | [hello_world-python-extension](./examples/hello_world-python-extension/) |
 
 ## Common Scripts
 
